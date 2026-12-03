@@ -3,7 +3,6 @@ package indent.rainbow.settings
 import com.intellij.openapi.options.BoundConfigurable
 import com.intellij.openapi.ui.DialogPanel
 import com.intellij.ui.dsl.builder.*
-import com.intellij.ui.dsl.gridLayout.HorizontalAlign
 import indent.rainbow.IrColors
 import javax.swing.JLabel
 import kotlin.math.abs
@@ -66,7 +65,7 @@ class IrConfigurable : BoundConfigurable("Indent Rainbow") {
                 slider.component.value = opacityMultiplierValue
             }
         )
-        slider.horizontalAlign(HorizontalAlign.FILL)
+        slider.align(AlignX.FILL)
     }
 
     override fun apply() {
