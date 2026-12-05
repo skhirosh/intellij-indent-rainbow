@@ -27,6 +27,9 @@
     </applicationListeners>
 
     <extensions defaultExtensionNs="com.intellij">
+        <ide.dynamicPluginVetoer
+                implementation="indent.rainbow.listeners.IrDynamicPluginVetoer" />
+
         <applicationConfigurable instance="indent.rainbow.settings.IrConfigurable">
             <configurable instance="indent.rainbow.settings.IrConfigurableAdvanced" />
         </applicationConfigurable>

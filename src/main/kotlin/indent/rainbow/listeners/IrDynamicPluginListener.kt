@@ -1,6 +1,5 @@
 package indent.rainbow.listeners
 
-import com.intellij.ide.plugins.CannotUnloadPluginException
 import com.intellij.ide.plugins.DynamicPluginListener
 import com.intellij.ide.plugins.IdeaPluginDescriptor
 import com.intellij.openapi.editor.markup.RangeHighlighter
@@ -20,13 +19,6 @@ class IrDynamicPluginListener : DynamicPluginListener {
     override fun beforePluginUnload(pluginDescriptor: IdeaPluginDescriptor, isUpdate: Boolean) {
         if (pluginDescriptor.isOurPlugin()) {
             IrAnnotatorsManager.disposeAnnotators()
-        }
-    }
-
-    override fun checkUnloadPlugin(pluginDescriptor: IdeaPluginDescriptor) {
-        if (pluginDescriptor.isOurPlugin()) {
-            /** We store in editors user data [IndentDescriptor]s and [RangeHighlighter]s */
-            throw CannotUnloadPluginException("Indent Rainbow doesn't support dynamic unload")
         }
     }
 }
